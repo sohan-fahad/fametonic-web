@@ -15,7 +15,7 @@
 </script>
 
 <!-- Promotional Banner -->
-<div class="bg-linear-to-r from-primary via-primary/90 to-secondary">
+<div class="bg-linear-to-r from-primary via-[#7d6d9c] to-[#10CBE0]">
 	<div class="container mx-auto">
 		<div class="flex flex-wrap items-center justify-center py-2 text-center">
 			<Text variant="small" class="font-semibold text-secondary">
@@ -29,10 +29,10 @@
 
 <nav class="relative z-10 flex items-center bg-black py-4">
 	<div class="container mx-auto flex h-full items-start justify-between">
-		<div class="block md:hidden"></div>
-		<img src="/logo.svg" alt="logo" class="w-28 md:w-44" />
+		<div class="block lg:hidden"></div>
+		<img src="/logo.svg" alt="logo" class="w-28 lg:w-44" />
 
-		<div class="hidden items-center space-x-8 md:flex">
+		<div class="hidden items-center space-x-8 lg:flex">
 			<a href="#about">
 				<Text class="text-gray-300 transition-colors hover:text-white">About us</Text>
 			</a>
@@ -49,7 +49,7 @@
 
 		<!-- svelte-ignore a11y_consider_explicit_label -->
 		<button
-			class="flex h-6 w-6 flex-col items-center justify-center md:hidden"
+			class="flex h-6 w-6 flex-col items-center justify-center lg:hidden"
 			onclick={toggleMobileMenu}
 		>
 			<span class="mb-1 h-0.5 w-5 bg-white"></span>
@@ -60,7 +60,7 @@
 
 	<div
 		bind:this={mobileMenuRef}
-		class="absolute top-full left-0 hidden w-full border-t border-gray-800 bg-black md:hidden"
+		class="absolute top-full left-0 hidden w-full border-t border-gray-800 bg-black lg:hidden"
 	>
 		<div class="container mx-auto space-y-4 px-4 py-4">
 			<a href="#about" class="block py-2">

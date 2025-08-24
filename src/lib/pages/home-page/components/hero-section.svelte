@@ -11,16 +11,16 @@
 
 <div class="hero-section">
 	<div class="wrapper container">
-		<div>
+		<div class="relative z-10 w-full lg:w-1/2">
 			<div class="space-y-4">
 				<div>
 					<Text
-						class="text-center !font-urbanist text-2xl font-bold text-white md:text-left md:text-4xl"
+						class="text-center !font-urbanist text-2xl font-bold text-white lg:text-left lg:text-4xl"
 					>
 						Want to Turn Social Media Into a Profitable Career?
 					</Text>
 					<Text
-						class="relative text-center font-urbanist text-2xl font-bold !text-secondary text-shadow-primary md:text-left md:text-4xl"
+						class="relative text-center font-urbanist text-2xl font-bold !text-secondary text-shadow-primary lg:text-left lg:text-4xl"
 					>
 						Discover your way to success with Fametonic
 					</Text>
@@ -71,20 +71,20 @@
 					>
 				</div>
 
-				<div class="mt-5 space-y-2 pb-10 md:mt-8 md:pb-0">
-					<Text class="text-center text-xs text-white/80 md:text-left">
+				<div class="mt-5 space-y-2 pb-10 lg:mt-8 lg:pb-0">
+					<Text class="text-center text-xs text-white/80 lg:text-left">
 						By clicking "Get Started", you agree with Terms and Conditions, Privacy Policy,
 						Subscription Terms
 					</Text>
 
-					<Text class="pt-3 text-center text-[10px] text-white/80 md:pt-2 md:text-left">
+					<Text class="pt-3 text-center text-[10px] text-white/80 lg:pt-2 lg:text-left">
 						Fametonic 2025 ©All Rights Reserved.
 					</Text>
 				</div>
 			</div>
 		</div>
-		<div>
-			<img src="/hero-image.png" alt="" class="w-96 object-cover md:w-full" />
+		<div class="relative lg:absolute lg:-top-20 lg:right-0">
+			<img src="/hero-image.png" alt="" class="w-96 object-cover lg:w-full" />
 		</div>
 	</div>
 </div>
@@ -94,7 +94,7 @@
 		@apply relative flex flex-1 items-center justify-center overflow-hidden bg-black;
 
 		.wrapper {
-			@apply relative mx-auto flex flex-col-reverse items-center justify-center gap-8 lg:flex-row lg:gap-16;
+			@apply relative mx-auto flex flex-col-reverse items-center justify-between gap-8 lg:flex-row lg:gap-16;
 
 			.items {
 				@apply space-y-3 font-semibold text-white;
@@ -105,7 +105,7 @@
 			}
 
 			.get-started {
-				@apply flex w-full flex-col items-center gap-2 pb-6 md:w-80 md:pt-8 md:pb-0;
+				@apply flex w-full flex-col items-center gap-2 pb-6 lg:w-80 lg:pt-8 lg:pb-0;
 
 				button {
 					@apply flex h-10 w-full items-center justify-center gap-2 rounded-lg bg-primary backdrop-blur-2xl;
