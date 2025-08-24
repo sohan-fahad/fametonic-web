@@ -1,6 +1,8 @@
 <script lang="ts">
 	import Text from '$lib/components/ui/text/text.svelte';
 
+	let { buttonClickedCount }: { buttonClickedCount: number } = $props();
+
 	let isMobileMenuOpen = $state(false);
 	let mobileMenuRef = $state<HTMLDivElement | null>(null);
 
@@ -10,8 +12,6 @@
 			mobileMenuRef.classList.toggle('hidden');
 		}
 	};
-
-	// Navbar component logic
 </script>
 
 <!-- Promotional Banner -->
@@ -27,32 +27,37 @@
 	</div>
 </div>
 
-<nav class="relative z-10 bg-black pt-4 md:pt-9">
+<nav class="relative z-10 flex items-center bg-black py-4">
 	<div class="container mx-auto flex h-full items-start justify-between">
 		<div class="block md:hidden"></div>
 		<img src="/logo.svg" alt="logo" class="w-28 md:w-44" />
 
 		<div class="hidden items-center space-x-8 md:flex">
-			<a href="#about" class="nav-link">
+			<a href="#about">
 				<Text class="text-gray-300 transition-colors hover:text-white">About us</Text>
 			</a>
-			<a href="#contact" class="nav-link">
+			<a href="#contact">
 				<Text class="text-gray-300 transition-colors hover:text-white">Contact</Text>
 			</a>
+
+			{#if buttonClickedCount > 0}
+				<a href="#signin">
+					<Text class="text-gray-300 transition-colors hover:text-white">Sign in</Text>
+				</a>
+			{/if}
 		</div>
 
-		<!-- Mobile Menu Button -->
 		<!-- svelte-ignore a11y_consider_explicit_label -->
-		<button class="md:hidden">
-			<div class="flex h-6 w-6 flex-col items-center justify-center">
-				<span class="mb-1 h-0.5 w-5 bg-white"></span>
-				<span class="mb-1 h-0.5 w-5 bg-white"></span>
-				<span class="h-0.5 w-5 bg-white"></span>
-			</div>
+		<button
+			class="flex h-6 w-6 flex-col items-center justify-center md:hidden"
+			onclick={toggleMobileMenu}
+		>
+			<span class="mb-1 h-0.5 w-5 bg-white"></span>
+			<span class="mb-1 h-0.5 w-5 bg-white"></span>
+			<span class="h-0.5 w-5 bg-white"></span>
 		</button>
 	</div>
 
-	<!-- Mobile Navigation (Hidden by default) -->
 	<div
 		bind:this={mobileMenuRef}
 		class="absolute top-full left-0 hidden w-full border-t border-gray-800 bg-black md:hidden"
@@ -64,10 +69,11 @@
 			<a href="#contact" class="block py-2">
 				<Text class="text-gray-300 transition-colors hover:text-white">Contact</Text>
 			</a>
+			{#if buttonClickedCount > 0}
+				<a href="#signin" class="block py-2">
+					<Text class="text-gray-300 transition-colors hover:text-white">Sign in</Text>
+				</a>
+			{/if}
 		</div>
 	</div>
 </nav>
-
-<style lang="postcss">
-	@reference "tailwindcss";
-</style>

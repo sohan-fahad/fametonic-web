@@ -1,9 +1,16 @@
-<script>
+<script lang="ts">
 	import Text from '$lib/components/ui/text/text.svelte';
+
+	interface Props {
+		buttonClickedCount: number;
+		handleClickCount: () => void;
+	}
+
+	const { buttonClickedCount, handleClickCount }: Props = $props();
 </script>
 
 <div class="hero-section">
-	<div class="wrapper">
+	<div class="wrapper container">
 		<div>
 			<div class="space-y-4">
 				<div>
@@ -39,32 +46,38 @@
 				</ul>
 			</div>
 
-			<div>
+			<div class="flex flex-col-reverse items-start lg:flex-col">
 				<div class="get-started">
-					<button class="">
-						<Text class="text-xl font-black uppercase">Get Started</Text>
-						<svg
-							viewBox="0 0 24 24"
-							stroke-width="2"
-							stroke="currentColor"
-							fill="none"
-							stroke-linecap="round"
-							stroke-linejoin="round"
-							><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M9 6l6 6l-6 6" /></svg
-						>
+					<button onclick={handleClickCount}>
+						{#if buttonClickedCount === 0}
+							<Text class="text-xl font-black uppercase">Get Started</Text>
+							<svg
+								viewBox="0 0 24 24"
+								stroke-width="2"
+								stroke="currentColor"
+								fill="none"
+								stroke-linecap="round"
+								stroke-linejoin="round"
+								><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M9 6l6 6l-6 6" /></svg
+							>
+						{:else}
+							<Text class="text-xl font-black uppercase"
+								>CLICKED {buttonClickedCount} {buttonClickedCount === 1 ? 'TIME' : 'TIMES'}</Text
+							>
+						{/if}
 					</button>
 					<span class="pt-1 text-center text-xs text-white"
 						>1-minute quiz for personalized Insights</span
 					>
 				</div>
 
-				<div class="mt-8 space-y-2 pb-10 md:pb-0">
+				<div class="mt-5 space-y-2 pb-10 md:mt-8 md:pb-0">
 					<Text class="text-center text-xs text-white/80 md:text-left">
 						By clicking "Get Started", you agree with Terms and Conditions, Privacy Policy,
 						Subscription Terms
 					</Text>
 
-					<Text class="text-center text-[10px] text-white/80 md:text-left">
+					<Text class="pt-3 text-center text-[10px] text-white/80 md:pt-2 md:text-left">
 						Fametonic 2025 ©All Rights Reserved.
 					</Text>
 				</div>
@@ -78,10 +91,10 @@
 
 <style lang="postcss">
 	.hero-section {
-		@apply relative flex h-full flex-col items-center justify-center overflow-hidden bg-black;
+		@apply relative flex flex-1 items-center justify-center overflow-hidden bg-black;
 
 		.wrapper {
-			@apply container mx-auto flex flex-col-reverse items-center justify-center lg:flex-row;
+			@apply relative mx-auto flex flex-col-reverse items-center justify-center gap-8 lg:flex-row lg:gap-16;
 
 			.items {
 				@apply space-y-3 font-semibold text-white;
@@ -92,7 +105,7 @@
 			}
 
 			.get-started {
-				@apply flex w-full flex-col-reverse items-center gap-2 pt-8 md:w-80 md:flex-col;
+				@apply flex w-full flex-col items-center gap-2 pb-6 md:w-80 md:pt-8 md:pb-0;
 
 				button {
 					@apply flex h-10 w-full items-center justify-center gap-2 rounded-lg bg-primary backdrop-blur-2xl;
